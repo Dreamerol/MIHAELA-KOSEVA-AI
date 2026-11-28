@@ -453,7 +453,7 @@ Mihaela Koseva (Михаела Косева) • Sofia University • SMG (СМ�
 <a href="https://dreamerol.github.io/MIHAELA-KOSEVA-AI/">
 
   <img
-    src="https://raw.githubusercontent.com/Dreamerol/MIHAELA-KOSEVA-AI/7342027c5647e19d71e3dc44860faf8e47a2e0e4/assets/images/hero-banner.png"
+    src="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/Mihaela%20Koseva%20-%20RESUME.jpg"
     alt="Mihaela Koseva (Михаела Косева) • Sofia University (Софийски университет) • Software Engineering • AI Engineer • Applied Machine Learning • Data Science • Software Engineer • Backend Engineer • REST APIs • Python • C++ • Java • SQL • Mihaela Koseva (Михаела Косева) • Sofia University (Софийски университет), Sofia"
     width="100%"/>
 
