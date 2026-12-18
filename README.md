@@ -21,8 +21,6 @@
 
 <br>
 
-<br>
-
 
 
 
@@ -151,7 +149,9 @@ alt="Mihaela Koseva (Михаела Косева) • Sofia University (Софи
 
 <div align="left">
 
+
 ---
+
 
 ## 💻 Repository Overview
 This repository contains the source code, asset configuration, and SEO optimization engines powering the official software engineering and applied AI/ML portfolio for **Mihaela Koseva**. Built using vanilla web technologies, the system serves as a clean, highly indexable landing page detailing 30+ engineering, data platform, and machine learning architectures.
