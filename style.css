@@ -166,16 +166,21 @@ a {
  ================================ */
 
 .content {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 56px 24px 72px;
-  font-size: 1.0625rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4.2em 1.9em;
+  grid-template-areas:
+    "intro jobs facts"
+    "work work work";
+  padding: 3.3em max(24px, 2vw) 4.2em;
+  font-size: max(1.0625rem, 1.05vw);
   line-height: 1.6;
 }
 
-.content section + section {
-  margin-top: 72px;
-}
+.intro { grid-area: intro; }
+.jobs { grid-area: jobs; }
+.work { grid-area: work; }
+.facts { grid-area: facts; }
 
 .content h1,
 .content h2,
@@ -188,21 +193,21 @@ a {
 }
 
 .content h1 {
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(2rem, 3vw, 2.1em);
 }
 
 .content h2 {
-  margin-bottom: 24px;
+  margin-bottom: 0.85em;
   color: #dda04a;
-  font-size: 1.75rem;
+  font-size: 1.65em;
 }
 
 .content h3 {
-  font-size: 1.375rem;
+  font-size: 1.3em;
 }
 
 .content p {
-  margin: 12px 0 0;
+  margin: 0.7em 0 0;
   max-width: 62ch;
 }
 
@@ -211,15 +216,15 @@ a {
 }
 
 .intro .about {
-  font-size: 1.1875rem;
+  font-size: 1.12em;
 }
 
 .content .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 28px;
-  margin-top: 16px;
+  gap: 0.25em 1.65em;
+  margin-top: 0.95em;
 }
 
 .actions a {
@@ -244,7 +249,7 @@ a {
 .projects {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 1.9em;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -258,8 +263,15 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 18px;
+  margin-bottom: 1em;
   transition: filter 0.25s ease;
+}
+
+.projects h3 {
+  text-decoration: underline;
+  text-decoration-color: #dda04a;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.3em;
 }
 
 .projects a:hover img {
@@ -273,28 +285,27 @@ a {
 .content .tools,
 .content .role {
   color: #bdb4a8;
-  font-size: 0.9375rem;
+  font-size: 0.88em;
 }
 
 .content .role {
-  margin-top: 6px;
+  margin-top: 0.4em;
 }
 
 .jobs article + article {
-  margin-top: 28px;
+  margin-top: 1.65em;
 }
 
-.intro,
 .facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 56px;
+  align-content: start;
+  gap: 2.4em 1.9em;
 }
 
 .facts dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 10px 24px;
+  gap: 0.6em 1.4em;
   margin: 0;
 }
 
@@ -306,17 +317,53 @@ a {
   margin: 0;
 }
 
+.awards {
+  display: grid;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards a {
+  text-decoration: underline;
+  text-decoration-color: #dda04a;
+  text-underline-offset: 0.3em;
+}
+
+.awards a:hover {
+  color: #dda04a;
+}
+
+@media (max-width: 1199px) {
+
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "intro jobs"
+      "work work"
+      "facts facts";
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
 @media (max-width: 800px) {
 
   .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "jobs"
+      "work"
+      "facts";
+    row-gap: 56px;
     padding: 40px 20px 56px;
   }
 
-  .content section + section {
-    margin-top: 56px;
-  }
-
-  .intro,
   .projects,
   .facts {
     grid-template-columns: minmax(0, 1fr);
