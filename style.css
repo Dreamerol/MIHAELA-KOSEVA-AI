@@ -169,37 +169,34 @@ a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4.2em 1.9em;
-  grid-template-areas:
-    "intro jobs facts"
-    "work work work";
-  padding: 3.3em max(24px, 2vw) 4.2em;
+  padding: 5em max(24px, 2vw) 4.2em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
   font-size: max(1.0625rem, 1.05vw);
   line-height: 1.6;
 }
 
-.intro { grid-area: intro; }
-.jobs { grid-area: jobs; }
-.work { grid-area: work; }
-.facts { grid-area: facts; }
+.work { grid-column: 1 / -1; }
 
 .content h1,
 .content h2,
 .content h3 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
 }
 
 .content h1 {
-  font-size: clamp(2rem, 3vw, 2.1em);
+  color: #dda04a;
+  font-size: clamp(1.4em, 9cqi, 2.1em);
 }
 
 .content h2 {
   margin-bottom: 0.85em;
   color: #dda04a;
   font-size: 1.65em;
+  font-weight: 400;
 }
 
 .content h3 {
@@ -211,8 +208,13 @@ a {
   max-width: 62ch;
 }
 
+.intro {
+  container-type: inline-size;
+}
+
 .content .focus {
-  color: #dda04a;
+  font-size: clamp(0.79em, 4.1cqi, 1.3em);
+  font-weight: 700;
 }
 
 .intro .about {
@@ -220,16 +222,22 @@ a {
 }
 
 .content .actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25em 1.65em;
-  margin-top: 0.95em;
+  margin-top: 0.6em;
+  font-size: min(3.95cqi, 1.12em);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@container (max-width: 310px) {
+
+  .content .actions {
+    font-size: 1.12em;
+  }
+
 }
 
 .actions a {
-  font-size: min(1em, calc((100vw - 60px) / 12));
-  white-space: nowrap;
+  display: inline-block;
   padding: 12px 0;
   text-decoration: underline;
   text-decoration-color: #dda04a;
@@ -296,27 +304,6 @@ a {
   margin-top: 1.65em;
 }
 
-.facts {
-  display: grid;
-  align-content: start;
-  gap: 2.4em 1.9em;
-}
-
-.facts dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.6em 1.4em;
-  margin: 0;
-}
-
-.facts dt {
-  color: #bdb4a8;
-}
-
-.facts dd {
-  margin: 0;
-}
-
 .awards {
   display: grid;
   gap: 0.6em;
@@ -335,50 +322,16 @@ a {
   color: #dda04a;
 }
 
-@media (max-width: 1199px) {
-
-  .content {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "intro jobs"
-      "work work"
-      "facts facts";
-  }
-
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
 @media (max-width: 800px) {
 
   .content {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "intro"
-      "jobs"
-      "work"
-      "facts";
     row-gap: 56px;
-    padding: 40px 20px 56px;
+    padding: 56px 20px 56px;
   }
 
-  .projects,
-  .facts {
+  .projects {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-}
-
-@media (max-width: 340px) {
-
-  .facts dl {
-    display: block;
-  }
-
-  .facts dd {
-    margin-bottom: 12px;
   }
 
 }
