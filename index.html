@@ -281,9 +281,13 @@
           <a href="https://www.linkedin.com/in/mihaela-koseva-software-engineer" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
           <a href="https://github.com/Dreamerol" target="_blank" rel="noopener noreferrer">GitHub</a> ·
           <a href="https://github.com/Dreamerol/AI-STUDIO" target="_blank" rel="noopener noreferrer">AI Studio</a> ·
-          <a href="mailto:michaelakoseva@gmail.com">Email</a> ·
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=michaelakoseva@gmail.com" target="_blank" rel="noopener noreferrer" id="email-link" aria-expanded="false" aria-controls="email-line">Email</a> ·
           <a href="https://github.com/Dreamerol/RESUME" target="_blank" rel="noopener noreferrer">CV</a>
         </p>
+        <div class="email-line" id="email-line" hidden>
+          <p class="email-address" id="email-address"><span>michaelakoseva@</span><wbr><span>gmail.com</span></p>
+          <p class="email-note"><span id="email-status" role="status"></span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=michaelakoseva@gmail.com" target="_blank" rel="noopener noreferrer">Write in Gmail</a></p>
+        </div>
       </section>
 
       <section class="jobs">
@@ -347,6 +351,41 @@
     </div>
 
   </main>
+
+  <script>
+    const emailLink = document.getElementById("email-link");
+    const emailLine = document.getElementById("email-line");
+    const emailAddress = document.getElementById("email-address");
+    const emailStatus = document.getElementById("email-status");
+    const emailText = emailAddress.textContent;
+
+    /* Every letter gets its own short delay, so the address appears to be typed */
+    emailAddress.setAttribute("aria-label", emailText);
+    emailAddress.setAttribute("role", "text");
+    let letterNumber = 0;
+    for (const part of emailAddress.querySelectorAll("span")) {
+      part.replaceChildren(...[...part.textContent].map((letter) => {
+        const item = document.createElement("i");
+        item.textContent = letter;
+        item.style.animationDelay = `${letterNumber++ * 35}ms`;
+        return item;
+      }));
+    }
+
+    emailLink.addEventListener("click", async (event) => {
+      event.preventDefault();
+      emailLine.hidden = !emailLine.hidden;
+      emailLink.setAttribute("aria-expanded", String(!emailLine.hidden));
+      if (emailLine.hidden) return;
+      try {
+        await navigator.clipboard.writeText(emailText);
+        emailStatus.textContent = "Address copied";
+      } catch {
+        getSelection().selectAllChildren(emailAddress);
+        emailStatus.textContent = "Press Ctrl + C to copy";
+      }
+    });
+  </script>
 
 </body>
 </html>
