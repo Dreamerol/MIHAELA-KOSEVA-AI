@@ -23,9 +23,17 @@
       filter: blur(24px) brightness(0.5);
     }
 
+    main {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 1.4em;
+      padding: 2em 20px;
+    }
+
     img {
       display: block;
-      width: min(100vw, 175vh);
+      width: min(100vw - 40px, 175vh);
       height: auto;
       margin: auto;
     }
@@ -36,9 +44,64 @@
         min-width: 1000px;
       }
     }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8em 1.4em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+    }
+
+    .contact-links a,
+    .contact-links button {
+      color: #f4f0e9;
+      font: inherit;
+      text-decoration: underline;
+      text-decoration-color: #dda04a;
+      text-underline-offset: 0.3em;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .contact-links a:hover,
+    .contact-links button:hover {
+      color: #dda04a;
+    }
+
+    .contact-links a:focus-visible,
+    .contact-links button:focus-visible {
+      outline: 3px solid #dda04a;
+      outline-offset: 4px;
+    }
   </style>
 </head>
 <body>
-  <img src="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/VIZITKA-PyTorch.jpg" width="1659" height="948" alt="Business card of Mihaela Koseva, Software Engineer, Data and Applied AI/ML. Email: michaelakoseva@gmail.com. LinkedIn: in/mihaela-koseva-software-engineer. GitHub: github.com/Dreamerol. Website: dreamerol.github.io/MIHAELA-KOSEVA-AI">
+  <main>
+    <img src="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/VIZITKA-PyTorch.jpg" width="1659" height="948" alt="Business card of Mihaela Koseva, Software Engineer, Data and Applied AI/ML. Email: michaelakoseva@gmail.com. LinkedIn: in/mihaela-koseva-software-engineer. GitHub: github.com/Dreamerol. Website: dreamerol.github.io/MIHAELA-KOSEVA-AI">
+    <div class="contact-links">
+      <a href="mailto:michaelakoseva@gmail.com">michaelakoseva@gmail.com</a>
+      <button type="button" id="copy-email">Copy address</button>
+      <a href="https://www.linkedin.com/in/mihaela-koseva-software-engineer" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/Dreamerol" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </main>
+  <script>
+    document.getElementById("copy-email").addEventListener("click", async (event) => {
+      try {
+        await navigator.clipboard.writeText("michaelakoseva@gmail.com");
+        event.currentTarget.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector('.contact-links a[href^="mailto:"]'));
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        event.currentTarget.textContent = "Press Ctrl + C";
+      }
+    });
+  </script>
 </body>
 </html>
