@@ -304,12 +304,21 @@ a {
   margin-top: 1.65em;
 }
 
+.facts {
+  grid-column: 1 / -1;
+}
+
 .awards {
   display: grid;
   gap: 0.6em;
   margin: 0;
   padding: 0;
   list-style: none;
+  overflow-x: auto;
+}
+
+.awards li {
+  white-space: nowrap;
 }
 
 .awards a {
@@ -320,86 +329,6 @@ a {
 
 .awards a:hover {
   color: #dda04a;
-}
-
-/* ================================
-   EMAIL WINDOW
- ================================ */
-
-.email-window {
-  width: min(34em, calc(100vw - 32px));
-  padding: 2.4em min(2em, 5vw) 2em;
-  border: 1px solid #dda04a;
-  background: #171717;
-  color: #f4f0e9;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: max(1.0625rem, 1.05vw);
-  text-align: center;
-}
-
-.email-window::backdrop {
-  background: rgb(0 0 0 / 75%);
-}
-
-.email-window h2 {
-  margin: 0;
-  color: #dda04a;
-  font-size: 1.65em;
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-.email-address {
-  margin: 0.9em 0 1.3em;
-  font-size: min(1.5em, 4.5vw);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.email-choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr));
-  gap: 0.7em;
-}
-
-.email-choices a,
-.email-choices button {
-  padding: 0.85em 0.6em;
-  border: 0;
-  background: #f2e8de;
-  color: #171717;
-  font: inherit;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-.email-choices a:hover,
-.email-choices button:hover {
-  background: #dda04a;
-}
-
-.email-close {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 48px;
-  height: 48px;
-  border: 0;
-  background: none;
-  color: #f4f0e9;
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.email-close:hover {
-  color: #dda04a;
-}
-
-.email-window :focus-visible {
-  outline: 3px solid #dda04a;
-  outline-offset: 3px;
 }
 
 @media (max-width: 800px) {
