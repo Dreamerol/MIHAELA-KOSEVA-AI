@@ -281,7 +281,7 @@
           <a href="https://www.linkedin.com/in/mihaela-koseva-software-engineer" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
           <a href="https://github.com/Dreamerol" target="_blank" rel="noopener noreferrer">GitHub</a> ·
           <a href="https://github.com/Dreamerol/AI-STUDIO" target="_blank" rel="noopener noreferrer">AI Studio</a> ·
-          <a href="mailto:michaelakoseva@gmail.com">Email</a> ·
+          <a href="mailto:michaelakoseva@gmail.com" id="email-link">Email</a> ·
           <a href="https://github.com/Dreamerol/RESUME" target="_blank" rel="noopener noreferrer">CV</a>
         </p>
       </section>
@@ -344,6 +344,47 @@
     </div>
 
   </main>
+
+  <dialog class="email-window" id="email-window" aria-labelledby="email-title">
+    <button class="email-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="email-title">Write to Mihaela</h2>
+    <p class="email-address" id="email-address">michaelakoseva@gmail.com</p>
+    <div class="email-choices">
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=michaelakoseva@gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+      <a href="https://outlook.office.com/mail/deeplink/compose?to=michaelakoseva@gmail.com" target="_blank" rel="noopener noreferrer">Outlook</a>
+      <a href="mailto:michaelakoseva@gmail.com">Mail app</a>
+      <button type="button" id="email-copy" aria-live="polite">Copy address</button>
+    </div>
+  </dialog>
+
+  <script>
+    const emailWindow = document.getElementById("email-window");
+    const emailCopy = document.getElementById("email-copy");
+    const emailAddress = document.getElementById("email-address");
+
+    document.getElementById("email-link").addEventListener("click", (event) => {
+      if (!emailWindow.showModal) return;
+      event.preventDefault();
+      emailCopy.textContent = "Copy address";
+      emailWindow.showModal();
+    });
+
+    emailWindow.querySelector(".email-close").addEventListener("click", () => emailWindow.close());
+
+    emailWindow.addEventListener("click", (event) => {
+      if (event.target === emailWindow) emailWindow.close();
+    });
+
+    emailCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailAddress.textContent);
+        emailCopy.textContent = "Copied";
+      } catch {
+        getSelection().selectAllChildren(emailAddress);
+        emailCopy.textContent = "Press Ctrl + C";
+      }
+    });
+  </script>
 
 </body>
 </html>
