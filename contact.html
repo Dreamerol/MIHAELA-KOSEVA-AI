@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mihaela Koseva - Contact</title>
+  <style>
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      background: #171717;
+    }
+
+    /* The same picture, blurred, fills the space around the card */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40px;
+      z-index: -1;
+      background: url("https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/VIZITKA-PyTorch.jpg") center / cover;
+      filter: blur(24px) brightness(0.5);
+    }
+
+    img {
+      display: block;
+      width: min(100vw, 175vh);
+      height: auto;
+      margin: auto;
+    }
+
+    /* On a computer the card keeps growing when the page is enlarged */
+    @media (hover: hover) and (pointer: fine) {
+      img {
+        min-width: 1000px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/VIZITKA-PyTorch.jpg" width="1659" height="948" alt="Business card of Mihaela Koseva, Software Engineer, Data and Applied AI/ML. Email: michaelakoseva@gmail.com. LinkedIn: in/mihaela-koseva-software-engineer. GitHub: github.com/Dreamerol. Website: dreamerol.github.io/MIHAELA-KOSEVA-AI">
+</body>
+</html>
