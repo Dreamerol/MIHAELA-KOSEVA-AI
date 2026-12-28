@@ -281,7 +281,7 @@
           <a href="https://www.linkedin.com/in/mihaela-koseva-software-engineer" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
           <a href="https://github.com/Dreamerol" target="_blank" rel="noopener noreferrer">GitHub</a> ·
           <a href="https://github.com/Dreamerol/AI-STUDIO" target="_blank" rel="noopener noreferrer">AI Studio</a> ·
-          <a href="mailto:michaelakoseva@gmail.com" id="email-link">Email</a> ·
+          <a href="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/VIZITKA-PyTorch.jpg" target="_blank" rel="noopener noreferrer">Email</a> ·
           <a href="https://github.com/Dreamerol/RESUME" target="_blank" rel="noopener noreferrer">CV</a>
         </p>
       </section>
@@ -303,11 +303,14 @@
       <section class="facts">
         <h2>Certifications &amp; Awards</h2>
         <ul class="awards">
+          <li><a href="https://softuni.bg/certificates/details/129097/e874de4d" target="_blank" rel="noopener noreferrer">Programming Fundamentals with Python - January 2022</a></li>
+          <li><a href="https://softuni.bg/certificates/details/135915/08bf470f" target="_blank" rel="noopener noreferrer">Python Advanced - May 2022</a></li>
+          <li><a href="https://softuni.bg/certificates/details/140908/53d7000a" target="_blank" rel="noopener noreferrer">Python OOP - June 2022</a></li>
+          <li><a href="https://softuni.bg/certificates/details/153173/35fa29b0" target="_blank" rel="noopener noreferrer">Python Web Basics - September 2022</a></li>
+          <li>Mathematics Olympiad Laureate (Exam-Free FMI Admission)</li>
           <li>Data Science &amp; Mathematical Concepts for Developers, SoftUni</li>
-          <li>Python (Fundamentals, Advanced, OOP, Web, Frameworks), SoftUni</li>
-          <li>FMI Mathematics Olympiad, laureate (exam-free admission to FMI)</li>
-          <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7476645990087774208/" target="_blank" rel="noopener noreferrer">Paysafe Academic Scholarship, award recipient (2026)</a></li>
-          <li><a href="https://gitscore.mateusz-szostak1.workers.dev/?u=Dreamerol" target="_blank" rel="noopener noreferrer">GitScore GitHub Global Leaderboard, reached #2 globally on 08.12.2026 (S+, 930/1000)</a></li>
+          <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7476645990087774208/" target="_blank" rel="noopener noreferrer">Paysafe Academic Scholarship, Award recipient (2026)</a></li>
+          <li><a href="https://gitscore.mateusz-szostak1.workers.dev/?u=Dreamerol" target="_blank" rel="noopener noreferrer">GitScore GitHub Global Leaderboard, Reached #2 globally on 08.12.2026 (S+, 930/1000)</a></li>
         </ul>
       </section>
 
@@ -344,47 +347,6 @@
     </div>
 
   </main>
-
-  <dialog class="email-window" id="email-window" aria-labelledby="email-title">
-    <button class="email-close" type="button" aria-label="Close">&times;</button>
-    <h2 id="email-title">Write to Mihaela</h2>
-    <p class="email-address" id="email-address">michaelakoseva@gmail.com</p>
-    <div class="email-choices">
-      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=michaelakoseva@gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
-      <a href="https://outlook.office.com/mail/deeplink/compose?to=michaelakoseva@gmail.com" target="_blank" rel="noopener noreferrer">Outlook</a>
-      <a href="mailto:michaelakoseva@gmail.com">Mail app</a>
-      <button type="button" id="email-copy" aria-live="polite">Copy address</button>
-    </div>
-  </dialog>
-
-  <script>
-    const emailWindow = document.getElementById("email-window");
-    const emailCopy = document.getElementById("email-copy");
-    const emailAddress = document.getElementById("email-address");
-
-    document.getElementById("email-link").addEventListener("click", (event) => {
-      if (!emailWindow.showModal) return;
-      event.preventDefault();
-      emailCopy.textContent = "Copy address";
-      emailWindow.showModal();
-    });
-
-    emailWindow.querySelector(".email-close").addEventListener("click", () => emailWindow.close());
-
-    emailWindow.addEventListener("click", (event) => {
-      if (event.target === emailWindow) emailWindow.close();
-    });
-
-    emailCopy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(emailAddress.textContent);
-        emailCopy.textContent = "Copied";
-      } catch {
-        getSelection().selectAllChildren(emailAddress);
-        emailCopy.textContent = "Press Ctrl + C";
-      }
-    });
-  </script>
 
 </body>
 </html>
