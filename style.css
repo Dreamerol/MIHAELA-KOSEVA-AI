@@ -304,21 +304,16 @@ a {
   margin-top: 1.65em;
 }
 
-.facts {
-  grid-column: 1 / -1;
-}
-
 .awards {
   display: grid;
   gap: 0.6em;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;
 }
 
 .awards li {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .awards a {
