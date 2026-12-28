@@ -7,7 +7,7 @@
 <a href="https://dreamerol.github.io/MIHAELA-KOSEVA-AI/">
 
   <img
-    src="https://raw.githubusercontent.com/Dreamerol/MIHAELA-KOSEVA-AI/6585527dedfac3ea3346e5a4c3f7af897fa697d8/MIHAELA%20KOSEVA-AI.jpg"
+    src="https://raw.githubusercontent.com/Dreamerol/MIHAELA-KOSEVA-AI/main/MIHAELA%20KOSEVA-AI.jpg"
     alt="Mihaela Koseva (Михаела Косева) • Sofia University (Софийски университет) • Software Engineering • AI Engineer • Applied Machine Learning • Data Science • Software Engineer • Backend Engineer • REST APIs • Python • C++ • Java • SQL • Mihaela Koseva (Михаела Косева) • Sofia University (Софийски университет), Sofia"
     width="100%"/>
 
@@ -330,7 +330,7 @@ width="320" height="220">
 
 
 <td align="center" width="360">
-<a href="https://github.com/Dreamerol/PLACEBO-EFFECT-ML-DATA-ANALYSIS">
+<a href="https://github.com/Dreamerol/PLACEBO-EFFECT-ML">
 <img src="https://raw.githubusercontent.com/Dreamerol/Dreamerol/main/3-Mihaela%20Koseva%20-%20Site%20-%20ML%20-%20Data%20Analysis.png"
 width="320" height="220">
 </a>
