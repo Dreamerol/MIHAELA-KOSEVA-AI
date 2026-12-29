@@ -348,6 +348,57 @@ a {
   color: #dda04a;
 }
 
+/* Three blocks side by side: all end on the same line */
+
+@media (min-width: 801px) {
+
+  .intro,
+  .jobs,
+  .facts {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro .about {
+    margin-top: auto;
+    padding-top: 0.7em;
+  }
+
+  .content .actions {
+    margin-top: auto;
+    margin-bottom: -12px;
+    padding-top: 0.6em;
+  }
+
+  /* The typed address opens below the blocks and does not move them */
+
+  .intro {
+    position: relative;
+  }
+
+  .email-line {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+
+  .content:has(.email-line:not([hidden])) .work {
+    margin-top: 3em;
+  }
+
+  .jobs article:last-child {
+    margin-top: auto;
+    padding-top: 1.65em;
+  }
+
+  .awards {
+    flex: 1;
+    align-content: space-between;
+  }
+
+}
+
 @media (max-width: 800px) {
 
   .content {
