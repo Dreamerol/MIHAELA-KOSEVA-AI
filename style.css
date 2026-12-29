@@ -422,6 +422,26 @@ a {
 
 }
 
+/* Very narrow windows, also a large zoom: long words stay inside the page */
+
+@media (max-width: 260px) {
+
+  .content {
+    padding-left: 12px;
+    padding-right: 12px;
+    overflow-wrap: break-word;
+  }
+
+  .content h2 {
+    font-size: min(1.65em, 11vw);
+  }
+
+  .content h3 {
+    font-size: min(1.3em, 10vw);
+  }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   html {
