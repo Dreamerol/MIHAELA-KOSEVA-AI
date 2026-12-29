@@ -322,6 +322,10 @@ a {
   margin-top: 0.4em;
 }
 
+.jobs .skills {
+  font-weight: 700;
+}
+
 .jobs article + article {
   margin-top: 1.65em;
 }
