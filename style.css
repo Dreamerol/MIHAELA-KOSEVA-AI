@@ -189,6 +189,16 @@ a {
 .content p {
   margin: 0.7em 0 0;
   max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.content .gold {
+  display: inline-block;
+  color: #dda04a;
+}
+
+.content .whole {
+  white-space: nowrap;
 }
 
 .intro {
@@ -200,10 +210,6 @@ a {
   font-weight: 700;
 }
 
-.intro .about {
-  font-size: 1.12em;
-}
-
 .intro .about + .about {
   margin-top: 0.7em;
   padding-top: 0;
@@ -211,7 +217,7 @@ a {
 
 .content .actions {
   margin-top: 0.6em;
-  font-size: min(3.95cqi, 1.12em);
+  font-size: min(4.35cqi, 1.12em);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -227,13 +233,14 @@ a {
 .actions a {
   display: inline-block;
   padding: 12px 0;
+  color: #dda04a;
   text-decoration: underline;
   text-decoration-color: #dda04a;
   text-underline-offset: 5px;
 }
 
 .actions a:hover {
-  color: #dda04a;
+  color: #f4f0e9;
 }
 
 .content .email-address {
@@ -327,6 +334,33 @@ a {
   margin-top: 0.4em;
 }
 
+.jobs h3 {
+  color: #dda04a;
+}
+
+.facts h3 a {
+  text-decoration: underline;
+  text-decoration-color: #dda04a;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.3em;
+}
+
+.facts h3 a:hover {
+  color: #dda04a;
+}
+
+.facts .top a {
+  color: #dda04a;
+}
+
+.facts .top a:hover {
+  color: #f4f0e9;
+}
+
+.facts article {
+  margin-bottom: 1.3em;
+}
+
 .jobs .skills {
   font-weight: 700;
 }
@@ -371,6 +405,7 @@ a {
   .intro .about {
     margin-top: auto;
     padding-top: 0.7em;
+    font-size: 1.12em;
   }
 
   .content .actions {
@@ -401,9 +436,28 @@ a {
     padding-top: 1.65em;
   }
 
+  /* Larger letters, as far as the column allows without breaking a line */
+
+  .facts {
+    container-type: inline-size;
+  }
+
+  .facts h3 {
+    font-size: clamp(1.3em, 5.95cqi, 1.42em);
+  }
+
+  .facts .role {
+    font-size: 1em;
+  }
+
+  .facts article {
+    margin-bottom: 1.6em;
+  }
+
   .awards {
     flex: 1;
     align-content: space-between;
+    font-size: clamp(1em, 4.85cqi, 1.18em);
   }
 
 }
