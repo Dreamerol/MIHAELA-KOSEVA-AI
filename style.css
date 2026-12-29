@@ -204,6 +204,11 @@ a {
   font-size: 1.12em;
 }
 
+.intro .about + .about {
+  margin-top: 0.7em;
+  padding-top: 0;
+}
+
 .content .actions {
   margin-top: 0.6em;
   font-size: min(3.95cqi, 1.12em);
