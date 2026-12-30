@@ -424,7 +424,7 @@ a {
 
   .intro .about + .about {
     margin-top: auto;
-    padding-top: 1.6em;
+    padding-top: 0.8em;
   }
 
   .content .actions {
