@@ -173,7 +173,7 @@ a {
 
 .content h1 {
   color: #dda04a;
-  font-size: clamp(1.4em, 9cqi, 2.1em);
+  font-size: min(clamp(1.4em, 9cqi, 2.1em), 16.4cqi);
   text-transform: uppercase;
 }
 
