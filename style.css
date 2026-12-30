@@ -174,6 +174,7 @@ a {
 .content h1 {
   color: #dda04a;
   font-size: clamp(1.4em, 9cqi, 2.1em);
+  text-transform: uppercase;
 }
 
 .content h2 {
@@ -192,13 +193,23 @@ a {
   text-wrap: pretty;
 }
 
-.content .gold {
-  display: inline-block;
-  color: #dda04a;
-}
-
 .content .whole {
   white-space: nowrap;
+}
+
+/* The three text blocks are centered */
+
+.intro,
+.jobs,
+.facts {
+  text-align: center;
+}
+
+.intro p,
+.jobs p,
+.facts p {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .intro {
@@ -210,8 +221,10 @@ a {
   font-weight: 700;
 }
 
+/* One empty line between the paragraphs */
+
 .intro .about + .about {
-  margin-top: 0.7em;
+  margin-top: 1.6em;
   padding-top: 0;
 }
 
@@ -268,6 +281,7 @@ a {
 .content .email-note {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 1.2em;
   margin-top: 0.3em;
 }
@@ -334,10 +348,6 @@ a {
   margin-top: 0.4em;
 }
 
-.jobs h3 {
-  color: #dda04a;
-}
-
 .facts h3 a {
   text-decoration: underline;
   text-decoration-color: #dda04a;
@@ -349,16 +359,20 @@ a {
   color: #dda04a;
 }
 
-.facts .top a {
-  color: #dda04a;
+.facts {
+  container-type: inline-size;
 }
 
-.facts .top a:hover {
-  color: #f4f0e9;
+.facts h3 {
+  font-size: clamp(1.1em, 5.65cqi, 1.3em);
 }
 
-.facts article {
-  margin-bottom: 1.3em;
+.honors {
+  margin-bottom: 1.9em;
+}
+
+.honors article + article {
+  margin-top: 1.2em;
 }
 
 .jobs .skills {
@@ -391,7 +405,7 @@ a {
   color: #dda04a;
 }
 
-/* Three blocks side by side: all end on the same line */
+/* Three blocks side by side: Experience sets the height, the other two end on its last line */
 
 @media (min-width: 801px) {
 
@@ -405,7 +419,12 @@ a {
   .intro .about {
     margin-top: auto;
     padding-top: 0.7em;
-    font-size: 1.12em;
+    font-size: 1.06em;
+  }
+
+  .intro .about + .about {
+    margin-top: auto;
+    padding-top: 1.6em;
   }
 
   .content .actions {
@@ -438,20 +457,12 @@ a {
 
   /* Larger letters, as far as the column allows without breaking a line */
 
-  .facts {
-    container-type: inline-size;
-  }
-
   .facts h3 {
-    font-size: clamp(1.3em, 5.95cqi, 1.42em);
+    font-size: clamp(1.1em, 5.65cqi, 1.42em);
   }
 
   .facts .role {
     font-size: 1em;
-  }
-
-  .facts article {
-    margin-bottom: 1.6em;
   }
 
   .awards {
