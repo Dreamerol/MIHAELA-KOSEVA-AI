@@ -638,6 +638,7 @@ a {
 
   .content .signature {
     order: 1;
+    color: #64615b; /* quiet, but still readable */
     font-size: 11px;
     line-height: 1.2;
   }
