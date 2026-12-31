@@ -202,6 +202,7 @@ a {
 .intro,
 .jobs,
 .facts,
+.education,
 .work {
   text-align: center;
 }
@@ -209,6 +210,7 @@ a {
 .intro p,
 .jobs p,
 .facts p,
+.education p,
 .work p {
   margin-left: auto;
   margin-right: auto;
@@ -407,6 +409,18 @@ a {
   color: #dda04a;
 }
 
+/* Education: a row of its own under the three blocks, the two schools side by side */
+
+.education { grid-column: 1 / -1; }
+
+.schools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2em 1.9em;
+  max-width: 62em;
+  margin: 0 auto;
+}
+
 /* Three blocks side by side: Experience sets the height, the other two end on its last line */
 
 @media (min-width: 801px) {
@@ -448,7 +462,7 @@ a {
     right: 0;
   }
 
-  .content:has(.email-line:not([hidden])) .work {
+  .content:has(.email-line:not([hidden])) .education {
     margin-top: 3em;
   }
 
@@ -481,6 +495,10 @@ a {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 56px;
     padding: 56px 20px 56px;
+  }
+
+  .schools {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .projects {
