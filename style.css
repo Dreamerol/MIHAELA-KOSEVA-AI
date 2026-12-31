@@ -624,24 +624,18 @@ a {
   text-wrap: balance;
 }
 
+.signature .less { display: none; }
+
 .signature + .closing { margin-top: calc(3.4em - 9px); }
 
-/* Without the last words where they would break the line */
-
-@media (max-width: 1340px) {
-
-  .signature .more { display: none; }
-
-}
-
-/* On a computer the line closes the page, as far under the icons as they are under Education */
+/* On a computer the line closes the page, under the icons */
 
 @media (min-width: 801px) {
 
   .ending {
     display: flex;
     flex-direction: column;
-    gap: 4.2em; /* the same as between the parts of the page */
+    gap: calc(4.2em + 3.2em); /* as between the parts of the page and two lines more */
   }
 
   .content .signature { order: 1; }
@@ -650,13 +644,17 @@ a {
 
 }
 
-/* On a phone: smaller letters */
+/* On a phone: the short line, in smaller letters */
 
 @media (max-width: 800px) {
 
   .content .signature {
     font-size: 8px;
   }
+
+  .signature .more { display: none; }
+
+  .signature .less { display: inline; }
 
 }
 
