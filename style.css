@@ -160,7 +160,8 @@ a {
   line-height: 1.6;
 }
 
-.work { grid-column: 1 / -1; }
+.work,
+.ending { grid-column: 1 / -1; }
 
 .content h1,
 .content h2,
@@ -203,7 +204,8 @@ a {
 .jobs,
 .facts,
 .education,
-.work {
+.work,
+.ending {
   text-align: center;
 }
 
@@ -211,7 +213,8 @@ a {
 .jobs p,
 .facts p,
 .education p,
-.work p {
+.work p,
+.ending p {
   margin-left: auto;
   margin-right: auto;
 }
@@ -409,7 +412,7 @@ a {
   color: #dda04a;
 }
 
-/* Education: a row of its own under the three blocks, the two schools side by side */
+/* Education: a row of its own under the projects, the two schools side by side */
 
 .education { grid-column: 1 / -1; }
 
@@ -462,7 +465,7 @@ a {
     right: 0;
   }
 
-  .content:has(.email-line:not([hidden])) .education {
+  .content:has(.email-line:not([hidden])) .work {
     margin-top: 3em;
   }
 
@@ -507,7 +510,7 @@ a {
 
 }
 
-/* The same links again at the end, three empty lines under the projects */
+/* The same links again at the end, as icons */
 
 .closing {
   container-type: inline-size;
@@ -611,17 +614,53 @@ a {
 
 }
 
-/* The name and the key words in one quiet line above the icons */
+/* The name and the key words in one quiet line */
 
 .content .signature {
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.6;
   max-width: none;
-  margin-top: 7em;
+  margin-top: 0;
   text-wrap: balance;
 }
 
 .signature + .closing { margin-top: calc(3.4em - 9px); }
+
+/* Without the last words where they would break the line */
+
+@media (max-width: 1340px) {
+
+  .signature .more { display: none; }
+
+}
+
+/* On a computer the line closes the page, under the icons */
+
+@media (min-width: 801px) {
+
+  .ending {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content .signature {
+    order: 1;
+    margin-top: 5.4em;
+  }
+
+  .signature + .closing { margin-top: 0; }
+
+}
+
+/* On a phone: smaller letters */
+
+@media (max-width: 800px) {
+
+  .content .signature {
+    font-size: 8px;
+  }
+
+}
 
 /* Very narrow windows, also a large zoom: long words stay inside the page */
 
