@@ -635,7 +635,7 @@ a {
   .ending {
     display: flex;
     flex-direction: column;
-    gap: calc(4.2em + 1.6em); /* as between the parts of the page and one line more */
+    gap: calc(4.2em + 3.2em); /* as between the parts of the page and two lines more */
   }
 
   .content .signature { order: 1; }
