@@ -624,6 +624,8 @@ a {
   text-wrap: balance;
 }
 
+.signature .large-screen { display: none; }
+
 .signature + .closing { margin-top: calc(3.4em - 9px); }
 
 /* On a computer the line closes the page, under the icons */
@@ -641,7 +643,19 @@ a {
     position: relative;
     color: #64615b; /* quiet, but still readable */
     font-size: 11px;
-    line-height: 1.2;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 1240px; /* three rows, also in a wide window */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .signature .small-screen { display: none; }
+  .signature .large-screen { display: inline; }
+
+  .signature .name-row {
+    display: block;
+    margin-top: 10px;
   }
 
   /* A short gold line above the words; the words stay in their place */
@@ -650,11 +664,11 @@ a {
     content: "";
     position: absolute;
     left: 50%;
-    top: -10px;
-    width: 56px;
+    top: -12px;
+    width: 42px;
     height: 1px;
-    margin-left: -28px;
-    background: #dda04a;
+    margin-left: -21px;
+    background: rgb(221 160 74 / 65%);
   }
 
   .signature + .closing { margin-top: 0; }
